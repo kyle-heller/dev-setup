@@ -27,6 +27,14 @@ module "aks" {
     max_count           = 10
   }
 
+  gpu_node_pool = {
+    node_count          = 0
+    vm_size             = "Standard_NC4as_T4_v3"
+    enable_auto_scaling = true
+    min_count           = 0
+    max_count           = 2
+  }
+
   # TODO: replace with actual AAD group object ID
   rbac_aad_admin_group_ids = ["00000000-0000-0000-0000-000000000000"]
 

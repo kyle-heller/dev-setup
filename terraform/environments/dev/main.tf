@@ -21,6 +21,15 @@ module "aks" {
 
   workload_node_pool = null # not worth the cost in dev
 
+  # GPU pool — ~$80/mo for a spot T4, uncomment if needed
+  # gpu_node_pool = {
+  #   node_count          = 1
+  #   vm_size             = "Standard_NC4as_T4_v3"
+  #   enable_auto_scaling = true
+  #   min_count           = 0
+  #   max_count           = 1
+  # }
+
   rbac_aad_admin_group_ids = [] # dev doesn't need AAD groups
 
   tags = {
