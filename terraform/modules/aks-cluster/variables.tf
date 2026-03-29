@@ -74,6 +74,18 @@ variable "workload_node_pool" {
   default = null
 }
 
+variable "gpu_node_pool" {
+  description = "GPU node pool for ML inference (needs NVIDIA device plugin)"
+  type = object({
+    node_count          = number
+    vm_size             = string
+    enable_auto_scaling = bool
+    min_count           = optional(number)
+    max_count           = optional(number)
+  })
+  default = null
+}
+
 variable "rbac_aad_admin_group_ids" {
   description = "Azure AD group object IDs that will have admin access to the cluster"
   type        = list(string)

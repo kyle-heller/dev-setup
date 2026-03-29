@@ -80,3 +80,28 @@ resource "azurerm_kubernetes_cluster_node_pool" "workloads" {
 
   tags = var.tags
 }
+
+# GPU node pool for inference workloads (optional)
+resource "azurerm_kubernetes_cluster_node_pool" "gpu" {
+  count = var.gpu_node_pool != null ? 1 : 0
+
+  name                  = "gpu"
+  kubernetes_cluster_id = azurerm_kubernetes_cluster.this.id
+  vm_size               = var.gpu_node_pool.vm_size
+  node_count            = var.gpu_node_pool.node_count
+  vnet_subnet_id        = azurerm_subnet.nodes.id
+  enable_auto_scaling   = var.gpu_node_pool.enable_auto_scaling
+  min_count             = var.gpu_node_pool.enable_auto_scaling ? var.gpu_node_pool.min_count : null
+  max_count             = var.gpu_node_pool.enable_auto_scaling ? var.gpu_node_pool.max_count : null
+
+  node_labels = {
+    "workload-type"          = "gpu"
+    "nvidia.com/gpu.present" = "true"
+  }
+
+  node_taints = [
+    "nvidia.com/gpu=present:NoSchedule"
+  ]
+
+  tags = var.tags
+}
