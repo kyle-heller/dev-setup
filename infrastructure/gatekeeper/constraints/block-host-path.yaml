@@ -14,3 +14,4 @@ spec:
       - cert-manager
       - ingress-nginx
       - argocd
+      - nvidia-device-plugin

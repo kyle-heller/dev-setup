@@ -15,3 +15,4 @@ spec:
       - ingress-nginx
       - argocd
       - kasten-io
+      - nvidia-device-plugin
