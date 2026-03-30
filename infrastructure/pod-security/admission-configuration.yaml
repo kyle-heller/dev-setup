@@ -21,3 +21,6 @@ plugins:
           - ingress-nginx
           - gateway-system
           - kasten-io
+          - nvidia-device-plugin
+          - inference
+          - monitoring
