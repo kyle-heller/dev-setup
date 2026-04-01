@@ -15,3 +15,5 @@ spec:
       - ingress-nginx
       - argocd
       - nvidia-device-plugin
+      - inference
+      - monitoring

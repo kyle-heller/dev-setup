@@ -18,6 +18,9 @@ spec:
       - ingress-nginx
       - argocd
       - kasten-io
+      - nvidia-device-plugin
+      - inference
+      - monitoring
   parameters:
     labels:
       - key: team

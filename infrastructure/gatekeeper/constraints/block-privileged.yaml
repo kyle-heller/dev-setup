@@ -16,3 +16,5 @@ spec:
       - argocd
       - kasten-io
       - nvidia-device-plugin
+      - inference
+      - monitoring
