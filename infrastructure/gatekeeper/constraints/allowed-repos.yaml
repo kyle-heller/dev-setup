@@ -27,3 +27,5 @@ spec:
       - "gcr.io/kasten-images/"
       - "platformdevacr.azurecr.io/"
       - "platformprodacr.azurecr.io/"
+      - "vllm/"
+      - "nvcr.io/nvidia/"
