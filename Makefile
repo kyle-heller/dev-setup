@@ -1,4 +1,4 @@
-.PHONY: help init plan apply destroy lint validate clean gateway-install gatekeeper-install argocd-install kasten-install
+.PHONY: help init plan apply destroy lint validate clean gateway-install gatekeeper-install argocd-install kasten-install nvidia-plugin-install
 
 # Default environment
 ENV ?= dev
@@ -76,6 +76,10 @@ kasten-install: ## Install Kasten K10 and apply backup manifests
 	kubectl rollout status deployment/gateway -n kasten-io --timeout=300s
 	kubectl apply -f infrastructure/kasten/volume-snapshot-class.yaml
 	kubectl apply -f infrastructure/kasten/backup-policy.yaml
+
+nvidia-plugin-install: ## Install NVIDIA device plugin for GPU nodes
+	kubectl apply -f infrastructure/nvidia-device-plugin/namespace.yaml
+	kubectl apply -f infrastructure/nvidia-device-plugin/daemonset.yaml
 
 gatekeeper-install: ## Install OPA Gatekeeper and apply constraints
 	helm repo add gatekeeper https://open-policy-agent.github.io/gatekeeper/charts
