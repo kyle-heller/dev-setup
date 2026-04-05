@@ -62,7 +62,13 @@ spec:
           volumeMounts:
             - name: model-cache
               mountPath: /root/.cache/huggingface
+            - name: shm
+              mountPath: /dev/shm
       volumes:
         - name: model-cache
           emptyDir:
             sizeLimit: 20Gi
+        - name: shm
+          emptyDir:
+            medium: Memory
+            sizeLimit: 2Gi
