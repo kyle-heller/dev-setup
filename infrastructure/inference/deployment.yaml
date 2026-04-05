@@ -28,6 +28,8 @@ spec:
           args:
             - "--model"
             - "mistralai/Mistral-7B-Instruct-v0.3"
+            - "--max-model-len"
+            - "4096"
           ports:
             - name: http
               containerPort: 8000
