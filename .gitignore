@@ -19,6 +19,7 @@ charts/
 kubeconfig
 *.kubeconfig
 **/license-secret.yaml
+**/hf-secret.yaml
 
 # IDE
 .idea/
