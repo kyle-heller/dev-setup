@@ -1,4 +1,4 @@
-.PHONY: help init plan apply destroy lint validate clean gateway-install gatekeeper-install argocd-install kasten-install nvidia-plugin-install
+.PHONY: help init plan apply destroy lint validate clean gateway-install gatekeeper-install argocd-install kasten-install nvidia-plugin-install monitoring-install
 
 # Default environment
 ENV ?= dev
@@ -76,6 +76,15 @@ kasten-install: ## Install Kasten K10 and apply backup manifests
 	kubectl rollout status deployment/gateway -n kasten-io --timeout=300s
 	kubectl apply -f infrastructure/kasten/volume-snapshot-class.yaml
 	kubectl apply -f infrastructure/kasten/backup-policy.yaml
+
+monitoring-install: ## Install kube-prometheus-stack
+	kubectl apply -f infrastructure/monitoring/namespace.yaml
+	helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+	helm install monitoring prometheus-community/kube-prometheus-stack \
+		--namespace monitoring \
+		-f infrastructure/monitoring/values-base.yaml
+	kubectl apply -f infrastructure/monitoring/vllm-servicemonitor.yaml
+	kubectl apply -f infrastructure/monitoring/grafana-dashboard-configmap.yaml
 
 nvidia-plugin-install: ## Install NVIDIA device plugin for GPU nodes
 	kubectl apply -f infrastructure/nvidia-device-plugin/namespace.yaml
