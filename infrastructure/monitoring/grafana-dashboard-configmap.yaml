@@ -26,7 +26,7 @@ data:
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "targets": [
             {
-              "expr": "rate(vllm:request_success[5m])",
+              "expr": "rate(vllm:request_success_total[5m])",
               "legendFormat": "requests/s",
               "refId": "A",
               "datasource": { "type": "prometheus", "uid": "prometheus" }
@@ -52,7 +52,7 @@ data:
           "datasource": { "type": "prometheus", "uid": "prometheus" },
           "targets": [
             {
-              "expr": "vllm:requests_running",
+              "expr": "vllm:num_requests_running",
               "legendFormat": "running",
               "refId": "A",
               "datasource": { "type": "prometheus", "uid": "prometheus" }
