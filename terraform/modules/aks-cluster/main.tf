@@ -94,6 +94,10 @@ resource "azurerm_kubernetes_cluster_node_pool" "gpu" {
   min_count             = var.gpu_node_pool.enable_auto_scaling ? var.gpu_node_pool.min_count : null
   max_count             = var.gpu_node_pool.enable_auto_scaling ? var.gpu_node_pool.max_count : null
 
+  priority        = var.gpu_node_pool.spot_enabled ? "Spot" : "Regular"
+  eviction_policy = var.gpu_node_pool.spot_enabled ? "Delete" : null
+  spot_max_price  = var.gpu_node_pool.spot_enabled ? var.gpu_node_pool.spot_max_price : null
+
   node_labels = {
     "workload-type"          = "gpu"
     "nvidia.com/gpu.present" = "true"

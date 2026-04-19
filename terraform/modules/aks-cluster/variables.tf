@@ -82,6 +82,8 @@ variable "gpu_node_pool" {
     enable_auto_scaling = bool
     min_count           = optional(number)
     max_count           = optional(number)
+    spot_enabled        = optional(bool, false)
+    spot_max_price      = optional(number, -1)
   })
   default = null
 }

@@ -28,6 +28,8 @@ module "aks" {
   #   enable_auto_scaling = true
   #   min_count           = 0
   #   max_count           = 1
+  #   spot_enabled        = true
+  #   spot_max_price      = 0.15
   # }
 
   rbac_aad_admin_group_ids = [] # dev doesn't need AAD groups
