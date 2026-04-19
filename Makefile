@@ -1,4 +1,4 @@
-.PHONY: help init plan apply destroy lint validate clean gateway-install gatekeeper-install argocd-install kasten-install nvidia-plugin-install monitoring-install
+.PHONY: help init plan apply destroy lint validate clean gateway-install gatekeeper-install argocd-install kasten-install nvidia-plugin-install monitoring-install inference-install
 
 # Default environment
 ENV ?= dev
@@ -85,6 +85,10 @@ monitoring-install: ## Install kube-prometheus-stack
 		-f infrastructure/monitoring/values-base.yaml
 	kubectl apply -f infrastructure/monitoring/vllm-servicemonitor.yaml
 	kubectl apply -f infrastructure/monitoring/grafana-dashboard-configmap.yaml
+
+inference-install: ## Deploy vLLM inference stack
+	kubectl apply -f infrastructure/inference/namespace.yaml
+	kubectl apply -f infrastructure/inference/
 
 nvidia-plugin-install: ## Install NVIDIA device plugin for GPU nodes
 	kubectl apply -f infrastructure/nvidia-device-plugin/namespace.yaml
