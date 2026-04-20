@@ -6,6 +6,7 @@ Kubernetes platform setup for onboarding development teams. Handles:
 2. **Team onboarding** - Namespace isolation with RBAC, quotas, network policies, PSS
 3. **Application deployment** - Helm chart with sane defaults
 4. **Security** - Gatekeeper policies, Gateway API, cert-manager
+5. **ML Inference** - vLLM on GPU nodes with monitoring and autoscaling
 
 ## Quick Start
 
@@ -83,8 +84,12 @@ infrastructure/
   gatekeeper/                  # OPA policy constraints
   argocd/                      # ArgoCD install + Application manifests
   kasten/                      # Kasten K10 backup (namespace, policies, snapclass)
+  nvidia-device-plugin/        # NVIDIA GPU device plugin DaemonSet
+  inference/                   # vLLM inference server + networking
+  monitoring/                  # kube-prometheus-stack + Grafana dashboards
 scripts/
   onboard-team.sh              # Automates namespace + RBAC + quota setup
+  load-test/                   # Inference load testing
 docs/
   architecture-decisions.md    # ADRs
   onboarding-guide.md          # For dev teams
@@ -102,14 +107,18 @@ make gateway-install           # install Gateway API + NGINX Gateway Fabric
 make argocd-install            # install ArgoCD + apply Applications
 make gatekeeper-install        # install Gatekeeper + apply constraints
 make kasten-install            # install Kasten K10 + apply backup manifests
+make nvidia-plugin-install     # install NVIDIA device plugin
+make monitoring-install        # install kube-prometheus-stack
+make inference-install         # deploy vLLM inference stack
 ```
 
-Dev cluster runs about ~$80/month (2x B2s nodes + LB). Run `terraform destroy` when not using it.
+Dev cluster runs about ~$80/month (2x B2s nodes + LB) without GPU. Add ~$80/month for a spot T4 GPU node. Run `terraform destroy` when not using it.
 
 ## Docs
 
 - [Team Onboarding Guide](docs/onboarding-guide.md)
 - [Architecture Decisions](docs/architecture-decisions.md)
+- [Inference Architecture](docs/inference-architecture.md)
 
 ## License
 
